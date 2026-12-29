@@ -1,0 +1,6 @@
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import {route} from '../lib/research.mjs';
+const root=resolve('public');const types={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.mjs':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8'};
+createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');if(u.pathname==='/api/research'){if(req.method!=='POST'){res.writeHead(405);return res.end();}let body='';for await(const c of req){body+=c;if(body.length>8000)throw Error('Request too large');}const x=JSON.parse(body);const r=await route(x.action,x.args);res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify(r));}const p=resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));if(!p.startsWith(root+'/'))throw Error('Invalid path');const data=await readFile(p);res.writeHead(200,{'Content-Type':types[extname(p)]||'application/octet-stream'});res.end(data);}catch(e){res.writeHead(502,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.message}));}}).listen(Number(process.env.PORT||4173),'0.0.0.0',()=>console.log('ResearchAI at http://localhost:4173'));
