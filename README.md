@@ -33,3 +33,9 @@ Open http://localhost:4173. For Vercel import this repository and choose the **O
 ## Tests
 
 `npm test` tests source normalization, DOI/title lookups, evidence provenance, citation relationships, CSV/LaTeX escaping, PDF page-ranking logic and statistical calculations against benchmarks using controlled fixtures. Live external services may rate limit requests.
+
+## GitHub Pages (static hosting)
+
+The repository also supports free static hosting through GitHub Actions. In repository **Settings → Pages**, choose **GitHub Actions** as the source. Run **Deploy ResearchAI to GitHub Pages** from the Actions tab (or push to main). The workflow builds the static assets and deploys the project site.
+
+GitHub Pages does not run the Node API. On Pages, scholarly requests go directly from the browser to the same public databases. The interface, locally processed PDFs, screening, statistics, exports and workspace tools remain available; live database calls may fail because of CORS, provider limits or network restrictions. The Pages build never embeds a private API key. For reliable server-side API routing, use the Vercel configuration instead.

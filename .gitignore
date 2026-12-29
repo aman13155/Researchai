@@ -4,3 +4,5 @@ public/vendor/
 .env*
 !.env.example
 *.log
+
+dist-pages/
