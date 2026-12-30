@@ -1,5 +1,7 @@
 # ResearchAI 2.1
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **An evidence-first academic research workspace.**
 
 ResearchAI brings scholarly discovery, literature reviews, citation management, PDF search, statistical analysis, and academic writing workflows into a single mobile-responsive application. The default features do not require a paid AI API.
@@ -127,6 +129,12 @@ The automated tests cover source normalization, DOI/title lookups, evidence prov
 ## Contributing
 
 Suggestions and bug reports are welcome through GitHub Issues. Include steps to reproduce, browser details and relevant error messages. Do not upload private manuscripts or API keys in public issues.
+
+## License
+
+ResearchAI's original source code is licensed under the [MIT License](LICENSE).
+
+Copyright © 2026 Aman. You may use, modify and distribute the software, including for commercial purposes, subject to the license terms. Third-party dependencies, external data and research papers remain subject to their respective licenses and terms.
 
 ## Author
 
